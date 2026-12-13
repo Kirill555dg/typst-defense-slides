@@ -1,0 +1,16 @@
+.DS_Store
+*.pdf
+*.png
+*.jpg
+*.svg
+*.ppt*
+*.rar
+*.zip
+preview/
+examples/assets/
+__pycache__/
+.venv/
+
+!docs/_files/neutral.pdf
+!docs/_files/mirea.pdf
+!docs/_files/custom.pdf

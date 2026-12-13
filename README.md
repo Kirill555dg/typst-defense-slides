@@ -1,0 +1,27 @@
+# Defense Slides для Typst
+
+Научные доклады и защита учебных работ на [Touying](https://typst.app/universe/package/touying/). Один исходник можно собрать в нейтральной теме, с реквизитами РТУ МИРЭА или в собственном оформлении.
+
+[Документация](https://kirill555dg.github.io/typst-defense-slides/) · [Карта примеров](docs/gallery.md) · [Нейтральный PDF](docs/_files/neutral.pdf) · [МИРЭА](docs/_files/mirea.pdf) · [Авторская тема](docs/_files/custom.pdf)
+
+## Быстрый старт
+
+Из корня репозитория выполните `typst compile --root . examples/neutral.typ slides.pdf`. Проверено с Typst 0.14.2, Touying 0.7.3 и Arial. Для установки в каталог локальных пакетов на macOS или Linux выполните `./install.sh`.
+
+```typ
+#import "@local/defense-slides:0.1.0": deck, neutral
+#let local = (..neutral, accent: rgb("#704673"), title-size: 28pt)
+#let (setup, cover, slide, ..) = deck(theme: local)
+#show: setup
+#cover[Сравнение двух серий запросов][Учебный пример]
+#slide[Результат][В 380 случаях из 400 получен ожидаемый ответ.]
+```
+
+Две строки `#let` изменяют акцент и кегль только в вашем проекте. Смотрите [параметры темы](docs/options.md), [профили МИРЭА и подготовку фирменного макета](docs/mirea.md), [проверки](docs/checks.md).
+
+## Связанные проекты
+
+- [typst-gost-7-32](https://github.com/Kirill555dg/typst-gost-7-32) для печатных отчётов.
+- [pdf-proof](https://github.com/Kirill555dg/pdf-proof) для проверки PDF.
+
+[MIT](LICENSE) для собственного кода и документации. Официальные материалы университета и шрифты в поставку не входят.

@@ -1,0 +1,11 @@
+title: Defense Slides
+href: index.md
+items:
+  - name: Карта примеров
+    href: gallery.md
+  - name: Темы и компоненты
+    href: options.md
+  - name: Профили РТУ МИРЭА
+    href: mirea.md
+  - name: Проверка и публикация
+    href: checks.md
