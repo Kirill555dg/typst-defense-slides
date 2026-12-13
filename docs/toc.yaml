@@ -7,5 +7,7 @@ items:
     href: options.md
   - name: Профили РТУ МИРЭА
     href: mirea.md
+  - name: Герб и логотип
+    href: symbols.md
   - name: Проверка и публикация
     href: checks.md

@@ -18,7 +18,7 @@ DECK = '''#import "../lib.typ": *
 
 def compile_pdf(work, name, expected=None, emblem=False):
     out = work / (name + ".pdf")
-    options = ["--input", "emblem=yes"] if emblem else []
+    options = ["--input", "emblem=" + emblem] if emblem else []
     result = sp.run(["typst", "compile", "--creation-timestamp", "1767225600", "--root", str(work),
                      *options, str(work / "examples" / (name + ".typ")), str(out)],
                     text=True, capture_output=True)
@@ -27,6 +27,45 @@ def compile_pdf(work, name, expected=None, emblem=False):
     else:
         assert not result.returncode and not result.stderr.strip(), (name, result.stderr)
         return out
+
+
+def verify_header(file, emblem, wrapped=False):
+    """Сверяем отпечаток, включая знак и выносные элементы букв, при 144 dpi."""
+    pgm = sp.check_output(["pdftoppm", "-gray", "-r", "144", "-singlefile", "-H", "280", str(file)])
+    fmt, size, maximum, pixels = pgm.split(b"\n", 3)
+    assert (fmt, size, maximum) == (b"P5", b"1920 280", b"255")
+
+    def extent(left, right):
+        # Учитываем реальную краску знака, исключаем прозрачные поля PNG.
+        points = [(x / 2, y / 2) for y in range(280) for x in range(left * 2, right * 2)
+                  if pixels[y * 1920 + x] < 200]
+        assert points, (file.name, left, right)
+        x, y = zip(*points)
+        return min(x), max(x), min(y), max(y)
+
+    x, _, top, bottom = extent(113 if emblem else 0, 960)
+    center = (top + bottom) / 2
+    assert abs(center - 70) <= 1.5, (file.name, center)
+    assert (bottom - top > 75) == wrapped, (file.name, top, bottom)
+    if emblem:
+        left, right, y, y1 = extent(0, 113)
+        assert abs(center - (y + y1) / 2) <= 1.5, (file.name, center, y, y1)
+        assert min(x - right, y, left, 140.5 - y1) >= (right - left) * 2 / 5
+    else:
+        left = x
+    # Официальные JPG содержат узкую белую кайму.
+    assert 44 <= left <= 48, (file.name, left)
+
+
+def wrapping(work):
+    # Нейтральная фигура вместо символики университета в общедоступном тесте.
+    course = (work / "examples" / "coursework.typ").read_text()
+    course = course.replace("emblem: mark",
+        "emblem: rect(width: 61pt, height: 69pt, fill: black), "
+        "department: [Кафедра инструментального и прикладного программного обеспечения "
+        "и методов исследования информационных систем]")
+    (work / "examples" / "wrapped.typ").write_text(course)
+    verify_header(compile_pdf(work, "wrapped"), True, wrapped=True)
 
 
 def verify(file, variant, emblem=False):
@@ -49,6 +88,7 @@ def verify(file, variant, emblem=False):
     text = sp.check_output(["pdftotext", "-layout", str(file), "-"], text=True).split("\f")
     assert ("Институт информационных технологий" in text[0]) == (variant in ("mirea", "iippo", "coursework"))
     if variant in ("coursework", "iippo"):
+        verify_header(file, emblem)
         inventory = sp.check_output(["pdfimages", "-list", str(file)], text=True)
         images = re.findall(r"^\s*(\d+)\s+\d+\s+image\s", inventory, re.M)
         assert images == (["1"] if emblem else []), (variant, images)
@@ -113,6 +153,9 @@ def failures(work):
         compile_pdf(work, "invalid", diagnostic)
     course = (work / "examples" / "coursework.typ").read_text()
     course_cases = [
+        ('default: "no"', 'default: "unknown"', 'Допустимые варианты emblem'),
+        ('emblem: mark', 'emblem: rect(width: 95pt, height: 100pt)', 'охранного поля'),
+        ('emblem: mark', 'department: lorem(150)', 'вуз и подразделения'),
         ('subject: [Методы анализа данных]', 'subject: none', 'реквизиты курсовой работы'),
         ('group: [ХХ-00-00]', 'group: []', 'реквизиты курсовой работы'),
         ('subject: [Методы анализа данных]', 'subject: lorem(150)', 'дисциплина'),
@@ -132,6 +175,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--branded", action="store_true", help="Проверить также профиль с готовыми SVG.")
     parser.add_argument("--emblem", action="store_true", help="Проверить также две обложки с локальным гербом.")
+    parser.add_argument("--official", action="store_true", help="Сверить цветной и чёрно-белый герб из оригиналов JPEG.")
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Требуются проверки assert, запустите Python без -O.")
@@ -146,10 +190,14 @@ def main():
         for name in variants:
             verify(compile_pdf(work, name), name)
             print(name, "— 15 слайдов" if name == "iippo" else "— 8 слайдов")
-        if args.emblem:
+        choices = ["yes"] if args.emblem else []
+        if args.official:
+            choices.extend(("black", "color"))
+        for choice in choices:
             for name in ("coursework", "iippo"):
-                verify(compile_pdf(work, name, emblem=True), name, emblem=True)
-                print(name, "— одно изображение на титуле")
+                verify(compile_pdf(work, name, emblem=choice), name, emblem=True)
+                print(name, choice, "— одно изображение на титуле")
+        wrapping(work)
         failures(work)
 
 

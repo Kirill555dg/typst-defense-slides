@@ -1,6 +1,8 @@
 # Профили РТУ МИРЭА
 
-Макеты — авторские адаптации. Для конкретной защиты сверьте выданный шаблон, методичку выпускающей кафедры и условия доклада. Параметры печатного отчёта по ГОСТ 7.32-2017 не задают оформление слайдов.
+Макеты — авторские адаптации.
+Для конкретной защиты сверьте [порядок применения требований](index.md#authority), условия доклада и [правила выбора символики](symbols.md).
+Параметры печатного отчёта по ГОСТ 7.32-2017 не задают оформление слайдов.
 
 {% note info "Как выбрать макет" %}
 
@@ -19,7 +21,7 @@
 ### Дисциплина и реквизиты
 
 ```typ
-#import "@local/defense-slides:0.1.1": mirea
+#import "@local/defense-slides:0.1.2": mirea
 #let records = (
   subject: [Методы анализа данных],
   student: [Иванов Иван Иванович], group: [ХХ-00-00],
@@ -42,13 +44,18 @@
 typst compile --root . examples/coursework.typ coursework.pdf
 ```
 
-Чтобы добавить герб только на обложку, поместите утверждённое изображение в `examples/assets/mirea-emblem.png` и запустите команду с параметром `emblem=yes`.
+Сохраните [оригинал герба](symbols.md#emblem) под его исходным именем в `examples/assets/`.
+Для чёрно-белого изображения укажите `emblem=black`, для цветного — `emblem=color`.
+Параметр `emblem=yes` использует ранее подготовленный PNG `examples/assets/mirea-emblem.png`.
 
 ```sh
-typst compile --root . --input emblem=yes examples/coursework.typ coursework-emblem.pdf
+typst compile --root . --input emblem=black examples/coursework.typ coursework-emblem.pdf
 ```
 
-В собственном документе передайте в `mirea.coursework` параметр `emblem: image("assets/mirea-emblem.png", width: 61pt)`. Расположение файла указывайте относительно своего исходника. Подлинный герб и результаты сборки с ним не входят в опубликованные примеры. Другие логотипы на обложку не добавляйте.
+В собственном документе передайте в `mirea.coursework` параметр `emblem: image("assets/MIREA_Gerb_Black.jpg", width: 61pt)`.
+Расположение файла указывайте относительно своего исходника.
+Подлинный герб и результаты сборки с ним не входят в опубликованные примеры.
+Другие логотипы на обложку не добавляйте.
 
 ## Защита бакалавра ИиППО {#iippo}
 
@@ -73,7 +80,7 @@ typst compile --root . --input emblem=yes examples/coursework.typ coursework-emb
 Сохраните реквизиты в своём проекте. Словарь `records` содержит `student`, `group`, `supervisor`, `degree`, `rank` и `year`. При необходимости передайте `university`, `institute`, `department`, `program`, `track`, `city`. Степень и звание указывают при наличии. Ниже фрагмент для проверки вёрстки.
 
 ```typ
-#import "@local/defense-slides:0.1.1": mirea
+#import "@local/defense-slides:0.1.2": mirea
 #let records = (
   student: [Иванов Иван Иванович], group: [ХХ-00-00],
   supervisor: [Петров Пётр Петрович],
@@ -92,7 +99,7 @@ typst compile --root . --input emblem=yes examples/coursework.typ coursework-emb
 
 ### Сборка с гербом и без него
 
-По § 4.4 герб не входит в перечень обязательных реквизитов. Если на выданном примере он есть, передайте `emblem: image("assets/mirea-emblem.png", width: 61pt)` вместе с другими аргументами `mirea.iippo`. Не добавляйте на титул второй знак. Используйте подтверждённый файл герба без изменения пропорций. В репозитории и публичном PDF символики нет.
+По § 4.4 герб не входит в перечень обязательных реквизитов. Если на выданном примере он есть, передайте `emblem: image("assets/MIREA_Gerb_Black.jpg", width: 61pt)` вместе с другими аргументами `mirea.iippo`. Не добавляйте на титул второй знак. Используйте [подтверждённый файл герба](symbols.md#emblem) без изменения пропорций. В репозитории и публичном PDF символики нет.
 
 Из корня репозитория запустите обычную сборку.
 
@@ -100,10 +107,11 @@ typst compile --root . --input emblem=yes examples/coursework.typ coursework-emb
 typst compile --root . examples/iippo.typ iippo.pdf
 ```
 
-Для локального варианта поместите изображение в `examples/assets/mirea-emblem.png` и выполните вторую команду.
+Для локального варианта сохраните оригинал в `examples/assets/MIREA_Gerb_Black.jpg`.
+Варианты изображения и параметры те же, что для [курсовой](#coursework).
 
 ```sh
-typst compile --root . --input emblem=yes examples/iippo.typ iippo-emblem.pdf
+typst compile --root . --input emblem=black examples/iippo.typ iippo-emblem.pdf
 ```
 
 ## Общий доклад без символики
@@ -111,7 +119,7 @@ typst compile --root . --input emblem=yes examples/iippo.typ iippo-emblem.pdf
 [Пример](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/mirea.typ) добавляет на нейтральную обложку текстовые реквизиты. Параметр `institution` по умолчанию содержит «РТУ МИРЭА». Параметры `institute` и `department` можно опустить. Для самостоятельной темы передайте `theme`. Укажите название и автора в `cover`. Должность и имя руководителя берите из своей работы. Вуз, институт, кафедра и профиль подготовки — разные поля.
 
 ```typ
-#import "@local/defense-slides:0.1.1": mirea
+#import "@local/defense-slides:0.1.2": mirea
 #let (setup, cover, slide, ..) = mirea.defense(
   institute: [Институт информационных технологий],
   department: [Кафедра инструментального и прикладного программного обеспечения],
@@ -123,9 +131,9 @@ typst compile --root . --input emblem=yes examples/iippo.typ iippo-emblem.pdf
 
 Проверяйте [карточку Положения о ВКР бакалавра](https://www.mirea.ru/docs/177322/) и [Порядок ГИА](https://www.mirea.ru/docs/177338/). В редакции 1.2.1 Положения см. [п. 5.3 и разд. 6](https://www.mirea.ru/upload/iblock/07a/efq7ntewdjyg0c3uyw9wix443eg5vsx6/Polozhenie_o_VKR_bak_1.2.1_pub.pdf#page=14) о роли кафедры, [пп. 8.2–8.4](https://www.mirea.ru/upload/iblock/07a/efq7ntewdjyg0c3uyw9wix443eg5vsx6/Polozhenie_o_VKR_bak_1.2.1_pub.pdf#page=16) о докладе. [Пункт 3.5.7.1 редакции 1.4 Порядка ГИА](https://www.mirea.ru/upload/iblock/4c9/xja0jolmmbpeyb7f0pwmp63auy3nhidj/Poryadok_GIA_v_1.4_pub.pdf#page=12) регулирует форматы файлов. Пакет создаёт PDF. Обязательный экспорт в PowerPoint и проверка редактируемости выполняются отдельно. Для курсовой проверьте конкретное задание.
 
-## Фирменный вариант Arial
+## Фирменный вариант Arial {#branded}
 
-Используйте [фирменный макет](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/branded.typ), если он нужен по условиям мероприятия или согласован для защиты. Визуальный образец — [шаблон Arial из бренд-платформы](https://www.mirea.ru/upload/medialibrary/9f8/lude0no8k0l3sbm9y5vicpkao57fsayf/SHablon-dlya-prezentatsii-RTU-MIREA_Arial.rar). [Брендбук, с. 147](https://mirea.ru/upload/medialibrary/54b/ktf1qtouqwre6610j0rx15x6p636fydb/Brandbook-RTU-MIREA.pdf#page=147) описывает фирменные презентации. В нём нет основания требовать использование именно этого макета на каждой защите. Приоритет имеют актуальные требования защиты.
+Используйте [фирменный макет](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/branded.typ), если он нужен по условиям мероприятия или согласован для защиты. Визуальный образец — [шаблон Arial из бренд-платформы](https://www.mirea.ru/upload/medialibrary/9f8/lude0no8k0l3sbm9y5vicpkao57fsayf/SHablon-dlya-prezentatsii-RTU-MIREA_Arial.rar). [Брендбук, с. 147](https://mirea.ru/upload/medialibrary/54b/ktf1qtouqwre6610j0rx15x6p636fydb/Brandbook-RTU-MIREA.pdf#page=147) описывает фирменные презентации. В нём нет основания требовать использование именно этого макета на каждой защите. Если условия защиты совместимы с фирменным форматом, соблюдайте [требования к логотипу, цветам и шрифту](symbols.md#logo).
 
 - Применена сетка 16:9 и вариант Arial. Размеры взяты из образца, страницы 1–2, 4–7. Обложка 32 пт, реквизиты 18 пт, рабочий заголовок 28 пт, основной текст 20 пт, номер 10 пт. Фон уже содержит логотип. Герб и второй знак не добавляйте. См. [правила применения знака](https://mirea.ru/upload/medialibrary/54b/ktf1qtouqwre6610j0rx15x6p636fydb/Brandbook-RTU-MIREA.pdf#page=30) и [охранное поле](https://mirea.ru/upload/medialibrary/54b/ktf1qtouqwre6610j0rx15x6p636fydb/Brandbook-RTU-MIREA.pdf#page=62).
 - Использована [университетская палитра, с. 73](https://mirea.ru/upload/medialibrary/54b/ktf1qtouqwre6610j0rx15x6p636fydb/Brandbook-RTU-MIREA.pdf#page=73). Блоки кода по выбору профиля монохромны. Макет хранится в [brand.typ](https://github.com/Kirill555dg/typst-defense-slides/blob/main/profiles/mirea/brand.typ).
@@ -142,7 +150,7 @@ python3 tests/check.py --branded
 Если официальный PDF Arial уже есть, вместо первой команды используйте `python3 profiles/mirea/backgrounds.py --pdf /путь/к/arial.pdf`. Этот способ не загружает архив. Укажите `--out ./assets`, чтобы сохранить фоны в отдельном проекте. По умолчанию скрипт пишет в `examples/assets` относительно текущей папки. Прежние SVG с иным содержимым не заменяются.
 
 ```typ
-#import "@local/defense-slides:0.1.1": mirea
+#import "@local/defense-slides:0.1.2": mirea
 #let (setup, cover, slide, ..) = mirea.branded(
   read("assets/cover.svg", encoding: none),
   read("assets/page.svg", encoding: none),

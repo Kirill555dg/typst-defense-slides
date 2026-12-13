@@ -1,13 +1,11 @@
 #import "../lib.typ": mirea
+#import "demo.typ": badge, topic, shared, sample, total, average, ratio, caption
 #let records = (
   student: [Иванов Иван Иванович], group: [ХХ-00-00],
   supervisor: [Петров Пётр Петрович],
   degree: [кандидат технических наук], rank: [доцент], year: 2026,
 )
-#let mark = if sys.inputs.at("emblem", default: "no") == "yes" {
-  image("assets/mirea-emblem.png", width: 61pt)
-}
-#import "demo.typ": topic, shared, sample, total, average, ratio, caption
+#let mark = badge(sys.inputs.at("emblem", default: "no"))
 #let profile = mirea.iippo(..records, emblem: mark)
 #let (setup, cover, slide, sequence, finish, theme, columns, chain, ..) = profile
 #let (question, protocol, summary, pooled, program, control, conclusions, ..) = shared(profile)
@@ -18,8 +16,8 @@
 #sequence([Постановка задачи], source: caption)[
   #text(size: 25pt, weight: "bold")[Какой показатель нужен для сводного отчёта?]
 
-  Веб-сервис обрабатывает запросы из двух серий разного объёма. Отчёт должен
-  показать, какая часть всех запросов завершилась успешно.
+  Веб-сервис обрабатывает запросы из двух серий разного объёма.
+  Отчёт должен показать, какая часть всех запросов завершилась успешно.
   #v(26pt)
   #columns[
     *Объект*\
@@ -33,7 +31,8 @@
   #v(24pt)
   #chain[Установить критерий успеха][Сравнить способы расчёта][Проверить условия совпадения]
   #v(24pt)
-  В учебном журнале 40 пар пакетов. Первый пакет каждой пары содержит 20 запросов, второй — пять.
+  В учебном журнале 40 пар пакетов.
+  Первый пакет каждой пары содержит 20 запросов, второй — пять.
 ]
 
 #question()
@@ -66,15 +65,16 @@
   #v(23pt)
   #band([Равный вес запросов], first-weight)
   #v(22pt)
-  Слева — первая серия, справа — вторая. При выборе случайного запроса из всего журнала вероятность попасть в первую серию равна #first-weight~%.
+  Слева — первая серия, справа — вторая.
+  При выборе случайного запроса из всего журнала вероятность попасть в первую серию равна #first-weight~%.
 ]
 
 #program()
 #control()
 
 #slide([Когда оценки совпадают], source: [Разность взвешенного и простого среднего для двух непустых серий.])[
-  Обозначим объёмы серий через $n_1$ и $n_2$. Вычтем простое среднее $m$
-  из доли успехов по всем запросам $p$.
+  Обозначим объёмы серий через $n_1$ и $n_2$.
+  Вычтем простое среднее $m$ из доли успехов по всем запросам $p$.
   #v(18pt)
   #text(size: 32pt, fill: theme.accent)[
     $ p - m = ((n_1 - n_2)(p_1 - p_2)) / (2(n_1 + n_2)) $
