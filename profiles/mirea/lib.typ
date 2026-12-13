@@ -9,3 +9,5 @@
   let records = (institution, institute, department).filter(x => x != none)
   deck(theme: theme, affiliation: records.join(linebreak()))
 }
+#import "iippo.typ": iippo
+#import "coursework.typ": coursework

@@ -16,15 +16,11 @@
 #let series = sample.map(x => ([#x.name серия], ratio(x)))
 #let caption = [Учебный пример. Все данные вымышлены.]
 
-#let demo(profile) = {
-  let (setup, cover, slide, theme, columns, metric, chain, bars, code) = profile
-  show: setup
-  cover[Оценка общей доли успешных запросов в~сериях разного~объёма][
-    Учебный пример · И. О. Фамилия, ХХ-00-00\
-    Руководитель — И. О. Фамилия
-  ]
+#let topic = [Оценка общей доли успешных запросов в~сериях разного~объёма]
 
-  slide([Можно ли усреднить доли двух серий?], source: caption)[
+#let shared(profile) = {
+  let (slide, theme, columns, metric, chain, bars, code, ..) = profile
+  let question() = slide([Можно ли усреднить доли двух серий?], source: caption)[
     В первой серии доля успешных ответов выше. Чтобы оценить общий результат,
     нужно знать, сколько запросов было в каждой серии.
     #v(35pt)
@@ -38,7 +34,7 @@
     ]
   ]
 
-  slide([Каждый запрос учитываем один раз], source: [Схема подсчёта для учебного примера.])[
+  let protocol() = slide([Каждый запрос учитываем один раз], source: [Схема подсчёта для учебного примера.])[
     Повторный запрос учитываем отдельно. Образец задаём до отправки.
     #v(30pt)
     #chain[Проверить срок\ ответа][Проверить код\ HTTP][Сверить данные\ в JSON]
@@ -52,7 +48,7 @@
     ]
   ]
 
-  slide([На первую серию приходится 80~% запросов], source: caption)[
+  let summary() = slide([На первую серию приходится 80~% запросов], source: caption)[
     #table(
       columns: (1.2fr, 1fr, 1fr, 1fr, 1fr),
       align: (left, right, right, right, right),
@@ -70,7 +66,7 @@
     ]
   ]
 
-  slide([Доля успешных ответов равна #percent~%], source: [Расчёт по двум учебным сериям.])[
+  let pooled = [
     Общее число успешных ответов делим на число запросов в обеих сериях.
     #v(22pt)
     #align(center)[
@@ -87,8 +83,9 @@
       Теперь обе серии влияют на результат пропорционально числу запросов.
     ]
   ]
+  let calculation() = slide([Доля успешных ответов равна #percent~%], source: [Расчёт по двум учебным сериям.], pooled)
 
-  slide([При расчёте проверяем исходные числа], source: [Python 3. Значения из таблицы результатов.])[
+  let program() = slide([При расчёте проверяем исходные числа], source: [Python 3. Значения из таблицы результатов.])[
     #columns(ratio: 60%)[
       #code[
 ```python
@@ -105,7 +102,7 @@ def rate(ok, total):
     #code(color: false, raw(">>> round(rate(" + str(ok) + ", " + str(total) + "))\n" + str(percent), block: true))
   ]
 
-  slide([Проверка по числу ошибок\ даёт тот же результат], source: caption)[
+  let control() = slide([Проверка по числу ошибок\ даёт тот же результат], source: caption)[
     #bars(limit: 30, unit: [шт.], ..sample.map(x => ([#x.name серия], err(x))))
     #v(36pt)
     #text(size: 24pt, weight: "bold", fill: theme.accent)[Контрольный расчёт]
@@ -113,7 +110,7 @@ def rate(ok, total):
     Из #total запросов ошибкой завершились #failed. Доля ошибок равна #(100 * failed / total)~%. На успешные запросы остаётся #percent~%, что совпадает с результатом прямого подсчёта.
   ]
 
-  slide[Для оценки важен размер каждой серии][
+  let conclusions() = slide[Для оценки важен размер каждой серии][
     #columns[
       #metric[#percent~%][Доля успешных ответов в обеих сериях]
     ][
@@ -125,4 +122,24 @@ def rate(ok, total):
     *Граница вывода*\
     Обе оценки совпадут, если равны объёмы серий или доли успехов. По вымышленным данным нельзя судить о надёжности действующего сервиса.
   ]
+
+  (question: question, protocol: protocol, summary: summary, calculation: calculation, program: program, control: control, conclusions: conclusions, pooled: pooled)
+}
+
+#let demo(profile, details: [
+    Учебный пример · И. О. Фамилия, ХХ-00-00\
+    Руководитель — И. О. Фамилия
+  ]) = {
+  let (setup, cover, ..) = profile
+  let (question, protocol, summary, calculation, program, control, conclusions, ..) = shared(profile)
+  show: setup
+  cover(topic, details)
+
+  question()
+  protocol()
+  summary()
+  calculation()
+  program()
+  control()
+  conclusions()
 }

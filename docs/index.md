@@ -1,8 +1,12 @@
 # Презентации для защиты на Typst
 
-Небольшой набор макетов и компонентов для [Touying](https://typst.app/universe/package/touying/). В комплект входят нейтральная тема для научного доклада, пример своей темы и два отдельных варианта для РТУ МИРЭА. Один и тот же доклад демонстрирует их различия.
+Небольшой набор макетов и компонентов для [Touying](https://typst.app/universe/package/touying/). В комплект входят нейтральная тема для научного доклада, пример своей темы и четыре варианта для РТУ МИРЭА. Один и тот же доклад демонстрирует их различия.
 
 Откройте [нейтральный доклад](_files/neutral.pdf), [пример с реквизитами РТУ МИРЭА](_files/mirea.pdf) или [авторскую тему](_files/custom.pdf). Каждый файл содержит восемь слайдов. Перейдите к [карте примеров](gallery.md), чтобы сопоставить страницы с кодом.
+
+Для защиты курсовой выберите [белую обложку с дисциплиной](_files/coursework.pdf). Опциональный герб размещается только на титуле. См. [профиль курсовой](mirea.md#coursework).
+
+Для бакалаврской защиты по методичке ИиППО откройте [отдельный пример на 15 слайдах](_files/iippo.pdf) и [правила кафедры](mirea.md#iippo). Доклад использует тот же набор данных и выделяет две пары продолжений.
 
 ## Первый запуск
 
@@ -16,10 +20,12 @@
 typst fonts | grep -Fx Arial
 typst compile --root . examples/neutral.typ neutral.pdf
 typst compile --root . examples/mirea.typ mirea.pdf
+typst compile --root . examples/coursework.typ coursework.pdf
+typst compile --root . examples/iippo.typ iippo.pdf
 typst compile --root . examples/custom.typ custom.pdf
 ```
 
-[Четвёртый вариант](mirea.md) использует два фона университетского макета. Оба SVG создаются локально только по отдельной команде.
+[Фирменный вариант](mirea.md) использует два фона университетского макета. Оба SVG создаются локально только по отдельной команде.
 
 ## Собственный проект
 
@@ -28,7 +34,7 @@ typst compile --root . examples/custom.typ custom.pdf
 Создайте файл `main.typ`.
 
 ```typ
-#import "@local/defense-slides:0.1.0": deck
+#import "@local/defense-slides:0.1.1": deck
 #let (setup, cover, slide, chain, ..) = deck()
 #show: setup
 
@@ -57,5 +63,5 @@ typst compile --root . examples/custom.typ custom.pdf
 - [Тема и сетка](https://github.com/Kirill555dg/typst-defense-slides/blob/main/core/layout.typ) задают размеры, цвета и положение текста на холсте 960 × 540 пт. Это параметры авторской темы. Их можно заменить.
 - [Элементы слайдов](https://github.com/Kirill555dg/typst-defense-slides/blob/main/core/figures.typ) добавляют метрики, две колонки, цепочки действий, полосовые диаграммы и код. Внутри слайда доступны штатные формулы, таблицы и изображения Typst.
 - [Пример переопределения темы](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/custom.typ) меняет палитру, обложку, расположение заголовка и номера. Оставьте неизменёнными функции, которые вас устраивают.
-- [Учебный доклад](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/demo.typ) хранит содержание всех четырёх вариантов. Числа вымышлены. При переносе конструкции замените данные, авторов, выводы и ссылки.
+- [Учебный доклад](https://github.com/Kirill555dg/typst-defense-slides/blob/main/examples/demo.typ) содержит общие слайды всех вариантов. Числа вымышлены. При переносе конструкции замените данные, авторов, выводы и ссылки.
 - [Карта примеров](gallery.md) показывает, на какой странице искать каждый приём, какие параметры доступны и что проверить после изменений.
