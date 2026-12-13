@@ -48,7 +48,7 @@ yfm build -i docs -o site --langs ru --search --strict --no-interface-feedback
 ## Связанные проекты
 
 - [typst-gost-7-32](https://github.com/Kirill555dg/typst-gost-7-32) для печатного отчёта.
-- [pdf-proof](https://github.com/Kirill555dg/pdf-proof) для проверки готовых PDF.
+- [typst-office](https://github.com/Kirill555dg/typst-office) для проверки готовых PDF.
 
 ## Лицензия
 
@@ -57,10 +57,12 @@ yfm build -i docs -o site --langs ru --search --strict --no-interface-feedback
 ## Обратный экспорт в PDF
 
 ```sh
-pdf-proof roundtrip slides.pdf pptx check-pptx
+typst-office build slides.typ pptx check-pptx --root .
 ```
 
-[Проверка в LibreOffice](https://kirill555dg.github.io/pdf-proof/roundtrip.html) строит копию PPTX и сравнивает каждый слайд с исходным PDF.
-По умолчанию в PPTX находится одно изображение на слайд.
-Проверяйте и геометрию, и растр без допуска.
-Если комиссия требует редактируемый файл, проверьте отдельно `--mode editable` и возможность правки объектов.
+[Typst Office](https://kirill555dg.github.io/typst-office/native.html#other) собирает PDF и презентацию с редактируемыми текстовыми блоками.
+Обратный экспорт выполняется в LibreOffice.
+Для дополнительной проверки в PowerPoint на Mac укажите `--engine both`.
+Сверьте регламент, весь текст, подписи, числа, количество слайдов и читаемость.
+Проверьте, остались ли формулы или текст на графической подложке.
+Различие отдельных пикселей между редакторами служит подсказкой для проверки вёрстки.

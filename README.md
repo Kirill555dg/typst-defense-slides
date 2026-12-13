@@ -26,6 +26,6 @@
 ## Связанные проекты
 
 - [typst-gost-7-32](https://github.com/Kirill555dg/typst-gost-7-32) для печатных отчётов.
-- [pdf-proof](https://github.com/Kirill555dg/pdf-proof) для проверки PDF.
+- [typst-office](https://github.com/Kirill555dg/typst-office) для проверки PDF.
 
 [MIT](LICENSE) для собственного кода и документации. Официальные материалы университета и шрифты в поставку не входят.
