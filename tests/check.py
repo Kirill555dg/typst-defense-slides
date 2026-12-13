@@ -2,6 +2,7 @@
 """Проверка всех демонстраций и ожидаемых ошибок. Только стандартная библиотека."""
 from pathlib import Path
 import argparse
+import json
 import shutil
 import subprocess as sp
 from tempfile import TemporaryDirectory
@@ -16,7 +17,7 @@ DECK = '''#import "../lib.typ": *
 
 def compile_pdf(work, name, expected=None):
     out = work / (name + ".pdf")
-    result = sp.run(["typst", "compile", "--root", str(work),
+    result = sp.run(["typst", "compile", "--creation-timestamp", "1767225600", "--root", str(work),
                      str(work / "examples" / (name + ".typ")), str(out)],
                     text=True, capture_output=True)
     if expected is not None:
@@ -45,12 +46,14 @@ def verify(file, variant):
                     assert x1 <= 844, (i, word.text, "логотип")
     text = sp.check_output(["pdftotext", "-layout", str(file), "-"], text=True).split("\f")
     assert ("Институт информационных технологий" in text[0]) == (variant == "mirea")
-    assert "98 %" in text[1] and "94 %" in text[1] and "96 %" in text[1]
-    assert "400" in text[3] and "380" in text[3] and "95 %" in text[4]
-    for line in ("if total <= 0 or not 0 <= ok <= total:", "raise ValueError", "round(rate(380, 400))"):
+    assert "98 %" in text[1] and "88 %" in text[1] and "93 %" in text[1]
+    table = " ".join(text[3].split())
+    assert "Первая 800 784 16 98 %" in table and "Вторая 200 176 24 88 %" in table
+    assert "1000" in text[3] and "960" in text[3] and "96 %" in text[4]
+    for line in ("if total <= 0 or not 0 <= ok <= total:", "raise ValueError", "round(rate(960, 1000))"):
         assert line in text[5], (variant, line)
-    assert "2 шт." in text[6] and "18 шт." in text[6]
-    assert "95 %" in text[7] and "Граница вывода" in text[7]
+    assert "16 шт." in text[6] and "24 шт." in text[6] and "96 %" in text[6]
+    assert "96 %" in text[7] and "3 п. п." in text[7] and "Граница вывода" in text[7]
 
 
 def failures(work):
@@ -68,7 +71,12 @@ def failures(work):
     for body, diagnostic in cases:
         (work / "examples" / "invalid.typ").write_text(DECK + body)
         compile_pdf(work, "invalid", diagnostic)
-    print(f"Ожидаемые ошибки — {len(cases)}")
+    path = work / "examples" / "series.json"
+    changed = json.loads(path.read_text())
+    changed[0]["ok"] -= 1
+    path.write_text(json.dumps(changed, ensure_ascii=False))
+    compile_pdf(work, "neutral", "Изменились данные серий")
+    print(f"Ожидаемые ошибки — {len(cases) + 1}")
 
 
 def main():
