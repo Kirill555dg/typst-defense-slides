@@ -1,6 +1,8 @@
 title: Defense Slides
 href: index.md
 items:
+  - name: Как построить доклад
+    href: talk.md
   - name: Карта примеров
     href: gallery.md
   - name: Темы и компоненты
